@@ -1,4 +1,3 @@
-
 space macro
       mov dl,13
       mov ah,2
@@ -7,7 +6,9 @@ space macro
       mov dl,10
       mov ah,2
       int 21h
-endm.model small
+endm
+
+.model small
 .stack 100h
 .data
 head0 db 13,10,'******************************************$'
@@ -132,6 +133,8 @@ main proc
       mov ax,@data
       mov ds,ax
   menu:
+      mov ax,0003h            ; clear the screen before showing the menu
+      int 10h
 
       lea dx,head0
       mov ah,9
@@ -888,4 +891,3 @@ showrec proc
 showrec endp
 
 end main
-main 
